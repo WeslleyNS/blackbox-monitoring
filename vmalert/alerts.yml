@@ -1,0 +1,171 @@
+groups:
+  # ═══════════════════════════════════════════════════
+  # DISPONIBILIDADE — Probe Success
+  # ═══════════════════════════════════════════════════
+  - name: blackbox_availability
+    interval: 30s
+    rules:
+
+      # Alerta: probe falhou (qualquer módulo)
+      - alert: ProbeFailed
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Probe falhou: {{ $labels.instance }}"
+          description: |
+            O endpoint {{ $labels.instance }} (job: {{ $labels.job }})
+            está falhando há mais de 1 minuto.
+            Valor atual: {{ $value }}
+
+      # Alerta: probe intermitente (falha em mais de 50% das checagens nos últimos 5 min)
+      - alert: ProbeIntermittent
+        expr: avg_over_time(probe_success[5m]) < 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Probe instável: {{ $labels.instance }}"
+          description: |
+            O endpoint {{ $labels.instance }} está falhando em mais de 50%
+            das checagens nos últimos 5 minutos.
+            Taxa de sucesso: {{ printf "%.1f" $value }}
+
+  # ═══════════════════════════════════════════════════
+  # LATÊNCIA — Response Time
+  # ═══════════════════════════════════════════════════
+  - name: blackbox_latency
+    interval: 30s
+    rules:
+
+      # Alerta: resposta lenta (> 2 segundos)
+      - alert: SlowResponse
+        expr: probe_duration_seconds > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Resposta lenta: {{ $labels.instance }}"
+          description: |
+            O endpoint {{ $labels.instance }} está respondendo em
+            {{ printf "%.2f" $value }}s (limite: 2s) por mais de 5 minutos.
+
+      # Alerta: resposta muito lenta (> 5 segundos)
+      - alert: VerySlowResponse
+        expr: probe_duration_seconds > 5
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Resposta muito lenta: {{ $labels.instance }}"
+          description: |
+            O endpoint {{ $labels.instance }} está respondendo em
+            {{ printf "%.2f" $value }}s (limite crítico: 5s).
+
+  # ═══════════════════════════════════════════════════
+  # SSL — Certificados TLS
+  # ═══════════════════════════════════════════════════
+  - name: blackbox_ssl
+    interval: 60s
+    rules:
+
+      # Alerta: certificado SSL vence em menos de 30 dias
+      - alert: SSLCertExpiringSoon
+        expr: probe_ssl_earliest_cert_expiry - time() < 86400 * 30
+        for: 1h
+        labels:
+          severity: warning
+        annotations:
+          summary: "Certificado SSL vencendo: {{ $labels.instance }}"
+          description: |
+            O certificado SSL de {{ $labels.instance }} vence em
+            {{ printf "%.0f" $value }} dias.
+            Renove o certificado com antecedência.
+
+      # Alerta: certificado SSL vence em menos de 7 dias
+      - alert: SSLCertExpiringCritical
+        expr: probe_ssl_earliest_cert_expiry - time() < 86400 * 7
+        for: 1h
+        labels:
+          severity: critical
+        annotations:
+          summary: "Certificado SSL CRÍTICO: {{ $labels.instance }}"
+          description: |
+            O certificado SSL de {{ $labels.instance }} vence em
+            MENOS DE 7 DIAS! Ação imediata necessária.
+
+      # Alerta: certificado SSL expirado
+      - alert: SSLCertExpired
+        expr: probe_ssl_earliest_cert_expiry - time() <= 0
+        for: 0m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Certificado SSL EXPIRADO: {{ $labels.instance }}"
+          description: |
+            O certificado SSL de {{ $labels.instance }} está EXPIRADO!
+            Usuários verão erros de segurança no navegador.
+
+  # ═══════════════════════════════════════════════════
+  # HTTP — Status Codes
+  # ═══════════════════════════════════════════════════
+  - name: blackbox_http
+    interval: 30s
+    rules:
+
+      # Alerta: status code HTTP inesperado
+      - alert: HTTPStatusCodeUnexpected
+        expr: probe_http_status_code != 200 and probe_http_status_code != 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Status HTTP inesperado: {{ $labels.instance }}"
+          description: |
+            O endpoint {{ $labels.instance }} retornou status HTTP
+            {{ $value }} por mais de 5 minutos.
+            Verifique se a aplicação está funcionando corretamente.
+
+      # Alerta: erro de servidor (5xx)
+      - alert: HTTPServerError
+        expr: probe_http_status_code >= 500
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Erro 5xx em: {{ $labels.instance }}"
+          description: |
+            O endpoint {{ $labels.instance }} está retornando erro de
+            servidor (HTTP {{ $value }}) por mais de 2 minutos.
+
+  # ═══════════════════════════════════════════════════
+  # DNS — Resolução de Nomes
+  # ═══════════════════════════════════════════════════
+  - name: blackbox_dns
+    interval: 30s
+    rules:
+
+      # Alerta: falha na resolução DNS
+      - alert: DNSResolutionFailed
+        expr: probe_success{job="blackbox_dns"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Falha DNS no servidor: {{ $labels.instance }}"
+          description: |
+            O servidor DNS {{ $labels.instance }} não está resolvendo
+            nomes corretamente há mais de 2 minutos.
+
+      # Alerta: latência DNS alta (> 1 segundo)
+      - alert: DNSHighLatency
+        expr: probe_dns_lookup_time_seconds{job="blackbox_dns"} > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latência DNS alta: {{ $labels.instance }}"
+          description: |
+            O servidor DNS {{ $labels.instance }} está demorando
+            {{ printf "%.2f" $value }}s para resolver nomes (limite: 1s).

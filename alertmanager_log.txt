@@ -1,0 +1,489 @@
+﻿docker : time=2026-02-
+27T14:04:32.722Z 
+level=INFO 
+source=cluster.go:691 
+msg="gossip not 
+settled but 
+continuing anyway" 
+component=cluster 
+polls=0 
+elapsed=43.634345ms
+No linha:1 caractere:1
++ docker logs --tail 
+50 alertmanager 2>&1 
+| Out-File 
+'alertmanager_log. ...
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: (time=2026-   
+ 02-27...sed=43.63    
+4345ms:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+time=2026-02-27T14:04:
+45.894Z level=INFO 
+source=main.go:191 
+msg="Starting 
+Alertmanager" version=
+"(version=0.31.1, 
+branch=HEAD, revision=
+7a639ba087d6e877038cab
+fdaa645230f79001b8)"
+time=2026-02-27T14:04:
+45.895Z level=INFO 
+source=main.go:194 
+msg="Build context" bu
+ild_context="(go=go1.2
+5.7, 
+platform=linux/amd64, 
+user=root@d57bf8cf52ff
+, date=20260211-21:08:
+35, tags=netgo)"
+time=2026-02-27T14:04:
+45.896Z level=INFO 
+source=cluster.go:192 
+msg="setting 
+advertise address 
+explicitly" 
+component=cluster 
+addr=172.19.0.6 
+port=9094
+time=2026-02-27T14:04:
+45.904Z level=INFO 
+source=cluster.go:682 
+msg="Waiting for 
+gossip to settle..." 
+component=cluster 
+interval=2s
+time=2026-02-27T14:04:
+45.946Z level=INFO sou
+rce=coordinator.go:111
+ msg="Loading 
+configuration file" co
+mponent=configuration 
+file=/etc/alertmanager
+/alertmanager.yml
+time=2026-02-27T14:04:
+45.948Z level=ERROR so
+urce=coordinator.go:11
+6 msg="Loading 
+configuration file 
+failed" component=conf
+iguration file=/etc/al
+ertmanager/alertmanage
+r.yml err="yaml: 
+unmarshal errors:\n  
+line 3: field 
+repeat_interval not 
+found in type 
+config.plain"
+time=2026-02-27T14:04:
+45.949Z level=INFO 
+source=cluster.go:691 
+msg="gossip not 
+settled but 
+continuing anyway" 
+component=cluster 
+polls=0 
+elapsed=44.711611ms
+time=2026-02-27T14:05:
+14.670Z level=INFO 
+source=main.go:191 
+msg="Starting 
+Alertmanager" version=
+"(version=0.31.1, 
+branch=HEAD, revision=
+7a639ba087d6e877038cab
+fdaa645230f79001b8)"
+time=2026-02-27T14:05:
+14.671Z level=INFO 
+source=main.go:194 
+msg="Build context" bu
+ild_context="(go=go1.2
+5.7, 
+platform=linux/amd64, 
+user=root@d57bf8cf52ff
+, date=20260211-21:08:
+35, tags=netgo)"
+time=2026-02-27T14:05:
+14.672Z level=INFO 
+source=cluster.go:192 
+msg="setting 
+advertise address 
+explicitly" 
+component=cluster 
+addr=172.19.0.6 
+port=9094
+time=2026-02-27T14:05:
+14.679Z level=INFO 
+source=cluster.go:682 
+msg="Waiting for 
+gossip to settle..." 
+component=cluster 
+interval=2s
+time=2026-02-27T14:05:
+14.718Z level=INFO sou
+rce=coordinator.go:111
+ msg="Loading 
+configuration file" co
+mponent=configuration 
+file=/etc/alertmanager
+/alertmanager.yml
+time=2026-02-27T14:05:
+14.721Z level=ERROR so
+urce=coordinator.go:11
+6 msg="Loading 
+configuration file 
+failed" component=conf
+iguration file=/etc/al
+ertmanager/alertmanage
+r.yml err="yaml: 
+unmarshal errors:\n  
+line 3: field 
+repeat_interval not 
+found in type 
+config.plain"
+time=2026-02-27T14:05:
+14.721Z level=INFO 
+source=cluster.go:691 
+msg="gossip not 
+settled but 
+continuing anyway" 
+component=cluster 
+polls=0 
+elapsed=41.841203ms
+time=2026-02-27T14:06:
+08.066Z level=INFO 
+source=main.go:191 
+msg="Starting 
+Alertmanager" version=
+"(version=0.31.1, 
+branch=HEAD, revision=
+7a639ba087d6e877038cab
+fdaa645230f79001b8)"
+time=2026-02-27T14:06:
+08.066Z level=INFO 
+source=main.go:194 
+msg="Build context" bu
+ild_context="(go=go1.2
+5.7, 
+platform=linux/amd64, 
+user=root@d57bf8cf52ff
+, date=20260211-21:08:
+35, tags=netgo)"
+time=2026-02-27T14:06:
+08.067Z level=INFO 
+source=cluster.go:192 
+msg="setting 
+advertise address 
+explicitly" 
+component=cluster 
+addr=172.19.0.6 
+port=9094
+time=2026-02-27T14:06:
+08.075Z level=INFO 
+source=cluster.go:682 
+msg="Waiting for 
+gossip to settle..." 
+component=cluster 
+interval=2s
+time=2026-02-27T14:06:
+08.116Z level=INFO sou
+rce=coordinator.go:111
+ msg="Loading 
+configuration file" co
+mponent=configuration 
+file=/etc/alertmanager
+/alertmanager.yml
+time=2026-02-27T14:06:
+08.118Z level=ERROR so
+urce=coordinator.go:11
+6 msg="Loading 
+configuration file 
+failed" component=conf
+iguration file=/etc/al
+ertmanager/alertmanage
+r.yml err="yaml: 
+unmarshal errors:\n  
+line 3: field 
+repeat_interval not 
+found in type 
+config.plain"
+time=2026-02-27T14:06:
+08.119Z level=INFO 
+source=cluster.go:691 
+msg="gossip not 
+settled but 
+continuing anyway" 
+component=cluster 
+polls=0 
+elapsed=42.998503ms
+time=2026-02-27T14:07:
+10.290Z level=INFO 
+source=main.go:191 
+msg="Starting 
+Alertmanager" version=
+"(version=0.31.1, 
+branch=HEAD, revision=
+7a639ba087d6e877038cab
+fdaa645230f79001b8)"
+time=2026-02-27T14:07:
+10.291Z level=INFO 
+source=main.go:194 
+msg="Build context" bu
+ild_context="(go=go1.2
+5.7, 
+platform=linux/amd64, 
+user=root@d57bf8cf52ff
+, date=20260211-21:08:
+35, tags=netgo)"
+time=2026-02-27T14:07:
+10.293Z level=INFO 
+source=cluster.go:192 
+msg="setting 
+advertise address 
+explicitly" 
+component=cluster 
+addr=172.19.0.6 
+port=9094
+time=2026-02-27T14:07:
+10.306Z level=INFO 
+source=cluster.go:682 
+msg="Waiting for 
+gossip to settle..." 
+component=cluster 
+interval=2s
+time=2026-02-27T14:07:
+10.395Z level=INFO sou
+rce=coordinator.go:111
+ msg="Loading 
+configuration file" co
+mponent=configuration 
+file=/etc/alertmanager
+/alertmanager.yml
+time=2026-02-27T14:07:
+10.399Z level=ERROR so
+urce=coordinator.go:11
+6 msg="Loading 
+configuration file 
+failed" component=conf
+iguration file=/etc/al
+ertmanager/alertmanage
+r.yml err="yaml: 
+unmarshal errors:\n  
+line 3: field 
+repeat_interval not 
+found in type 
+config.plain"
+time=2026-02-27T14:07:
+10.399Z level=INFO 
+source=cluster.go:691 
+msg="gossip not 
+settled but 
+continuing anyway" 
+component=cluster 
+polls=0 
+elapsed=93.322015ms
+time=2026-02-27T14:08:
+14.278Z level=INFO 
+source=main.go:191 
+msg="Starting 
+Alertmanager" version=
+"(version=0.31.1, 
+branch=HEAD, revision=
+7a639ba087d6e877038cab
+fdaa645230f79001b8)"
+time=2026-02-27T14:08:
+14.281Z level=INFO 
+source=main.go:194 
+msg="Build context" bu
+ild_context="(go=go1.2
+5.7, 
+platform=linux/amd64, 
+user=root@d57bf8cf52ff
+, date=20260211-21:08:
+35, tags=netgo)"
+time=2026-02-27T14:08:
+14.282Z level=INFO 
+source=cluster.go:192 
+msg="setting 
+advertise address 
+explicitly" 
+component=cluster 
+addr=172.19.0.6 
+port=9094
+time=2026-02-27T14:08:
+14.293Z level=INFO 
+source=cluster.go:682 
+msg="Waiting for 
+gossip to settle..." 
+component=cluster 
+interval=2s
+time=2026-02-27T14:08:
+14.367Z level=INFO sou
+rce=coordinator.go:111
+ msg="Loading 
+configuration file" co
+mponent=configuration 
+file=/etc/alertmanager
+/alertmanager.yml
+time=2026-02-27T14:08:
+14.371Z level=ERROR so
+urce=coordinator.go:11
+6 msg="Loading 
+configuration file 
+failed" component=conf
+iguration file=/etc/al
+ertmanager/alertmanage
+r.yml err="yaml: 
+unmarshal errors:\n  
+line 3: field 
+repeat_interval not 
+found in type 
+config.plain"
+time=2026-02-27T14:08:
+14.371Z level=INFO 
+source=cluster.go:691 
+msg="gossip not 
+settled but 
+continuing anyway" 
+component=cluster 
+polls=0 
+elapsed=78.365911ms
+time=2026-02-27T14:09:
+16.483Z level=INFO 
+source=main.go:191 
+msg="Starting 
+Alertmanager" version=
+"(version=0.31.1, 
+branch=HEAD, revision=
+7a639ba087d6e877038cab
+fdaa645230f79001b8)"
+time=2026-02-27T14:09:
+16.484Z level=INFO 
+source=main.go:194 
+msg="Build context" bu
+ild_context="(go=go1.2
+5.7, 
+platform=linux/amd64, 
+user=root@d57bf8cf52ff
+, date=20260211-21:08:
+35, tags=netgo)"
+time=2026-02-27T14:09:
+16.490Z level=INFO 
+source=cluster.go:192 
+msg="setting 
+advertise address 
+explicitly" 
+component=cluster 
+addr=172.19.0.6 
+port=9094
+time=2026-02-27T14:09:
+16.503Z level=INFO 
+source=cluster.go:682 
+msg="Waiting for 
+gossip to settle..." 
+component=cluster 
+interval=2s
+time=2026-02-27T14:09:
+16.562Z level=INFO sou
+rce=coordinator.go:111
+ msg="Loading 
+configuration file" co
+mponent=configuration 
+file=/etc/alertmanager
+/alertmanager.yml
+time=2026-02-27T14:09:
+16.566Z level=ERROR so
+urce=coordinator.go:11
+6 msg="Loading 
+configuration file 
+failed" component=conf
+iguration file=/etc/al
+ertmanager/alertmanage
+r.yml err="yaml: 
+unmarshal errors:\n  
+line 3: field 
+repeat_interval not 
+found in type 
+config.plain"
+time=2026-02-27T14:09:
+16.567Z level=INFO 
+source=cluster.go:691 
+msg="gossip not 
+settled but 
+continuing anyway" 
+component=cluster 
+polls=0 
+elapsed=63.558483ms
+time=2026-02-27T14:10:
+18.668Z level=INFO 
+source=main.go:191 
+msg="Starting 
+Alertmanager" version=
+"(version=0.31.1, 
+branch=HEAD, revision=
+7a639ba087d6e877038cab
+fdaa645230f79001b8)"
+time=2026-02-27T14:10:
+18.668Z level=INFO 
+source=main.go:194 
+msg="Build context" bu
+ild_context="(go=go1.2
+5.7, 
+platform=linux/amd64, 
+user=root@d57bf8cf52ff
+, date=20260211-21:08:
+35, tags=netgo)"
+time=2026-02-27T14:10:
+18.669Z level=INFO 
+source=cluster.go:192 
+msg="setting 
+advertise address 
+explicitly" 
+component=cluster 
+addr=172.19.0.6 
+port=9094
+time=2026-02-27T14:10:
+18.679Z level=INFO 
+source=cluster.go:682 
+msg="Waiting for 
+gossip to settle..." 
+component=cluster 
+interval=2s
+time=2026-02-27T14:10:
+18.720Z level=INFO sou
+rce=coordinator.go:111
+ msg="Loading 
+configuration file" co
+mponent=configuration 
+file=/etc/alertmanager
+/alertmanager.yml
+time=2026-02-27T14:10:
+18.724Z level=ERROR so
+urce=coordinator.go:11
+6 msg="Loading 
+configuration file 
+failed" component=conf
+iguration file=/etc/al
+ertmanager/alertmanage
+r.yml err="yaml: 
+unmarshal errors:\n  
+line 3: field 
+repeat_interval not 
+found in type 
+config.plain"
+time=2026-02-27T14:10:
+18.724Z level=INFO 
+source=cluster.go:691 
+msg="gossip not 
+settled but 
+continuing anyway" 
+component=cluster 
+polls=0 
+elapsed=45.444893ms

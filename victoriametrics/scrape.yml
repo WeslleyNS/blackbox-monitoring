@@ -1,0 +1,113 @@
+global:
+  scrape_interval: 30s
+  scrape_timeout: 10s
+  external_labels:
+    environment: "production"
+    project: "blackbox-monitoring"
+
+scrape_configs:
+
+  # ── Auto-monitoramento do próprio Blackbox Exporter ──────
+  - job_name: "blackbox_exporter"
+    static_configs:
+      - targets:
+          - "blackbox:9115"
+
+  # ── Probes HTTP — monitore suas URLs aqui ────────────────
+  - job_name: "blackbox_http"
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          # ↓ Adicione / remova suas URLs abaixo
+          - https://www.google.com
+          - https://www.github.com
+          - https://www.cloudflare.com
+          - https://httpbin.org/status/200
+          # Exemplo de serviço interno (descomente e ajuste):
+          # - http://meu-servico-interno:8080/health
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # ── Probes HTTP inseguro (sem validação TLS) ─────────────
+  - job_name: "blackbox_http_insecure"
+    metrics_path: /probe
+    params:
+      module: [http_2xx_insecure]
+    static_configs:
+      - targets:
+          # Adicione endpoints que usam certificados self-signed:
+          # - https://meu-sistema-interno:443
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # ── Probes TCP — monitore portas abertas ─────────────────
+  - job_name: "blackbox_tcp"
+    metrics_path: /probe
+    params:
+      module: [tcp_connect]
+    static_configs:
+      - targets:
+          # Formato: host:porta
+          - google.com:443
+          - github.com:443
+          - github.com:22
+          # - meu-servidor:3306   # MySQL
+          # - meu-servidor:5432   # PostgreSQL
+          # - meu-servidor:6379   # Redis
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # ── Probes ICMP — ping ───────────────────────────────────
+  - job_name: "blackbox_icmp"
+    metrics_path: /probe
+    params:
+      module: [icmp]
+    static_configs:
+      - targets:
+          # Adicione hosts para ping (pode precisar de permissão no Docker):
+          - 8.8.8.8
+          - 1.1.1.1
+          # - meu-servidor-interno
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # ── Probes DNS — resolução de nomes ─────────────────────
+  - job_name: "blackbox_dns"
+    metrics_path: /probe
+    params:
+      module: [dns_udp]
+    static_configs:
+      - targets:
+          # Servidores DNS a testar (o blackbox.yml define o nome a resolver)
+          - 8.8.8.8
+          - 8.8.4.4
+          - 1.1.1.1
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115

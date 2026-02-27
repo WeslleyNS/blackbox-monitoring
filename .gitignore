@@ -1,0 +1,18 @@
+# Dados persistentes dos containers (não versionar)
+grafana_data/
+victoriametrics_data/
+alertmanager_data/
+
+# Variáveis de ambiente com senhas
+.env
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
+*.bak
+
+# Windows
+Thumbs.db
+desktop.ini
